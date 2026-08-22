@@ -1,9 +1,9 @@
 "use client";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 
-export default function ResetPassword() {
+function ResetPasswordForm() {
   const params = useSearchParams();
   const router = useRouter();
   const [otp, setOtp] = useState(params.get("otp") || "");
@@ -28,4 +28,12 @@ export default function ResetPassword() {
     {msg && <p className="mt-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">{msg}</p>}
     <Link href="/login" className="mt-4 block text-center text-sm text-brand-600">Back to login</Link>
   </div></div>;
+}
+
+export default function ResetPassword() {
+  return (
+    <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-slate-950 p-5 text-white">Loading...</div>}>
+      <ResetPasswordForm />
+    </Suspense>
+  );
 }
